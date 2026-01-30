@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXA | Optimized 3D Business Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-purple: #b967ff;
+            --neon-pink: #ff00ff;
+            --neon-green: #00ff9d;
+            --deep-space: #0a0a1a;
+            --cosmic-purple: #1a0b2e;
+            --void-black: #050510;
+            --stellar-gray: #a0a0c0;
+            --transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            --glow: 0 0 20px rgba(0, 243, 255, 0.5), 0 0 40px rgba(185, 103, 255, 0.3);
+            --glow-text: 0 0 10px currentColor;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            line-height: 1.6;
+            color: var(--stellar-gray);
+            background-color: var(--void-black);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        /* Optimized Background - No heavy gradients initially */
+        .bg-loaded {
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(185, 103, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 243, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 50% 50%, rgba(255, 0, 255, 0.03) 0%, transparent 30%);
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            line-height: 1.1;
+            color: white;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: var(--glow-text);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        /* Loading State */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--void-black);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(0, 243, 255, 0.2);
+            border-top-color: var(--neon-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Header - Load First */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--transition);
+            background-color: rgba(5, 5, 16, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+            opacity: 0;
+            transform: translateY(-20px);
+            animation: fadeInDown 0.8s forwards 0.3s;
+        }
+        
+        @keyframes fadeInDown {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        header.scrolled {
+            padding: 15px 0;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-green));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .logo:hover::after {
+            transform: scaleX(1);
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 24px;
+            color: var(--neon-blue);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+            position: relative;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--stellar-gray);
+            font-weight: 500;
+            font-size: 16px;
+            transition: var(--transition);
+            padding: 8px 0;
+            display: block;
+        }
+        
+        .nav-links a:hover {
+            color: var(--neon-blue);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            color: var(--void-black);
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 14px;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-green), var(--neon-pink));
+            transition: var(--transition);
+            z-index: -1;
+        }
+        
+        .cta-button:hover::before {
+            left: 0;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--glow);
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--neon-blue);
+        }
+        
+        /* Hero Section - Optimized */
+        .hero {
+            padding-top: 160px;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s forwards 0.5s;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--stellar-gray);
+            margin-bottom: 35px;
+            max-width: 90%;
+        }
+        
+        /* Simplified 3D Sphere - Loads progressively */
+        .hero-visual {
+            perspective: 1000px;
+            position: relative;
+            min-height: 300px;
+        }
+        
+        .sphere-placeholder {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .simple-sphere {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, var(--neon-blue), var(--neon-purple));
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+            box-shadow: 0 0 60px rgba(0, 243, 255, 0.4);
+        }
+        
+        .simple-sphere::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            filter: blur(10px);
+        }
+        
+        .floating-dots {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+        
+        .dot {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--neon-pink);
+            animation: orbit 15s linear infinite;
+        }
+        
+        .dot:nth-child(1) {
+            top: 20%;
+            left: 20%;
+            animation-delay: 0s;
+            animation-duration: 20s;
+        }
+        
+        .dot:nth-child(2) {
+            top: 70%;
+            left: 30%;
+            animation-delay: 2s;
+            animation-duration: 18s;
+        }
+        
+        .dot:nth-child(3) {
+            top: 40%;
+            left: 80%;
+            animation-delay: 4s;
+            animation-duration: 22s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes orbit {
+            0% {
+                transform: rotate(0deg) translateX(100px) rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg) translateX(100px) rotate(-360deg);
+            }
+        }
+        
+        /* Lazy-loaded 3D Elements */
+        .lazy-3d {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .lazy-3d.loaded {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        /* Features Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .section-title.animate {
+            animation: fadeInUp 0.8s forwards;
+        }
+        
+        .section-title h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .section-title p {
+            color: var(--stellar-gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .features-grid.animate {
+            animation: fadeInUp 0.8s forwards 0.3s;
+        }
+        
+        .feature-card {
+            background: rgba(10, 10, 26, 0.7);
+            border-radius: 20px;
+            padding: 40px 30px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 243, 255, 0.1);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .feature-card.animate {
+            animation: fadeInUp 0.6s forwards;
+        }
+        
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--glow);
+            border-color: var(--neon-blue);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 32px;
+            color: white;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .feature-card p {
+            color: var(--stellar-gray);
+            text-align: center;
+            font-size: 1rem;
+        }
+        
+        /* Stats Section */
+        .stats {
+            position: relative;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .stats-grid.animate {
+            animation: fadeInUp 0.8s forwards;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--neon-blue);
+            display: inline-block;
+        }
+        
+        .stat-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .stat-item p {
+            color: var(--stellar-gray);
+            font-size: 0.9rem;
+        }
+        
+        /* 3D Showcase - Lazy loaded */
+        .showcase {
+            background: rgba(26, 11, 46, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .showcase-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .showcase-content.animate {
+            animation: fadeInUp 0.8s forwards;
+        }
+        
+        .showcase-visual {
+            height: 400px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .hologram-container {
+            width: 300px;
+            height: 300px;
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateX(15deg) rotateY(-15deg);
+        }
+        
+        .hologram-plane {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(0, 243, 255, 0.1);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+        }
+        
+        .plane-1 {
+            transform: translateZ(50px);
+        }
+        
+        .plane-2 {
+            transform: translateZ(0) translateX(80px) translateY(50px);
+        }
+        
+        .plane-3 {
+            transform: translateZ(-50px) translateX(-80px) translateY(100px);
+        }
+        
+        .hologram-plane i {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: var(--neon-blue);
+        }
+        
+        .hologram-plane h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        /* CTA Section */
+        .cta {
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-radius: 30px;
+            padding: 80px 40px;
+            background: rgba(0, 243, 255, 0.05);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            margin: 0 auto;
+            max-width: 1000px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .cta.animate {
+            animation: fadeInUp 0.8s forwards;
+        }
+        
+        .cta h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            color: var(--stellar-gray);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: rgba(5, 5, 16, 0.9);
+            padding: 80px 0 30px;
+            border-top: 1px solid rgba(0, 243, 255, 0.1);
+            position: relative;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .footer-content.animate {
+            animation: fadeInUp 0.8s forwards;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: var(--stellar-gray);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--neon-blue);
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(0, 243, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            color: var(--neon-blue);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--neon-blue);
+            color: var(--void-black);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0, 243, 255, 0.1);
+            color: var(--stellar-gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Performance Optimizations */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+            
+            .simple-sphere {
+                width: 180px;
+                height: 180px;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+            
+            .hero-text p {
+                max-width: 100%;
+            }
+            
+            .showcase-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: rgba(5, 5, 16, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                align-items: center;
+                padding: 30px 0;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .hologram-container {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .hologram-plane {
+                width: 160px;
+                height: 160px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .hero {
+                padding-top: 140px;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .cta {
+                padding: 60px 20px;
+            }
+            
+            .cta h2 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 70px 0;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .simple-sphere {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .sphere-placeholder {
+                width: 250px;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Header - Loads First -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo"><i class="fas fa-infinity"></i>NEXA</a>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#showcase">3D Demo</a></li>
+                <li><a href="#stats">Results</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#" class="cta-button">Try Demo</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1><span class="gradient-text">REDEFINE BUSINESS</span> WITH NEXT-GEN 3D</h1>
+                    <p>Experience the future of enterprise solutions. Our optimized 3D interface delivers stunning visuals without compromising performance.</p>
+                    <a href="#showcase" class="cta-button">View 3D Demo</a>
+                    <a href="#features" class="cta-button" style="background: transparent; color: var(--neon-blue); margin-left: 15px; border: 1px solid var(--neon-blue);">Learn More</a>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="sphere-placeholder">
+                        <div class="simple-sphere" id="mainSphere"></div>
+                        <div class="floating-dots">
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title" id="featuresTitle">
+                <h2 class="gradient-text">Performance-First Features</h2>
+                <p>Our technology is designed for speed without sacrificing visual impact.</p>
+            </div>
+            
+            <div class="features-grid" id="featuresGrid">
+                <div class="feature-card" id="feature1">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Optimized 3D</h3>
+                    <p>Lightweight 3D elements that load instantly and perform smoothly on all devices.</p>
+                </div>
+                
+                <div class="feature-card" id="feature2">
+                    <div class="feature-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Fast Loading</h3>
+                    <p>Intelligently loaded content ensures your site loads in under 2 seconds.</p>
+                </div>
+                
+                <div class="feature-card" id="feature3">
+                    <div class="feature-icon">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3>Progressive Enhancement</h3>
+                    <p>Core content loads first, enhanced features activate as they become available.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Showcase Section - Lazy Loaded -->
+    <section class="showcase" id="showcase">
+        <div class="container">
+            <div class="section-title" id="showcaseTitle">
+                <h2 class="gradient-text">Interactive 3D Experience</h2>
+                <p>This section loads progressively for optimal performance.</p>
+            </div>
+            
+            <div class="showcase-content lazy-3d" id="showcaseContent">
+                <div class="showcase-visual">
+                    <div class="hologram-container" id="hologram">
+                        <div class="hologram-plane plane-1">
+                            <i class="fas fa-chart-line"></i>
+                            <h4>Analytics</h4>
+                            <p>Real-time data</p>
+                        </div>
+                        
+                        <div class="hologram-plane plane-2">
+                            <i class="fas fa-users"></i>
+                            <h4>Teams</h4>
+                            <p>Collaboration hub</p>
+                        </div>
+                        
+                        <div class="hologram-plane plane-3">
+                            <i class="fas fa-database"></i>
+                            <h4>Data</h4>
+                            <p>Secure storage</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="showcase-text">
+                    <h2 class="gradient-text">Smooth 3D Interactions</h2>
+                    <p>Our 3D elements are optimized to load quickly and run smoothly. Instead of heavy WebGL, we use CSS 3D transforms that are hardware-accelerated and lightweight.</p>
+                    <p>The holographic interface above uses simple transforms that don't impact page performance. All 3D content is lazy-loaded to ensure fast initial page loads.</p>
+                    <a href="#" class="cta-button" style="margin-top: 20px;">Try Interactive Demo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats" id="stats">
+        <div class="container">
+            <div class="section-title" id="statsTitle">
+                <h2 class="gradient-text">Performance Metrics</h2>
+                <p>Our optimized approach delivers measurable results.</p>
+            </div>
+            
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="95">0</div>
+                    <h4>Faster Load</h4>
+                    <p>Compared to heavy 3D frameworks</p>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-number" data-count="100">0</div>
+                    <h4>Core Web Vitals</h4>
+                    <p>Perfect scores on performance metrics</p>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-number" data-count="2">0</div>
+                    <h4>Second Load</h4>
+                    <p>Average page load time</p>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-number" data-count="60">0</div>
+                    <h4>FPS</h4>
+                    <p>Consistent frame rate on 3D elements</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="contact">
+        <div class="container">
+            <h2 class="gradient-text">Experience Optimized 3D</h2>
+            <p>Get the visual impact of advanced 3D without the performance cost. See how our technology can transform your digital presence while maintaining blazing fast speeds.</p>
+            <a href="#" class="cta-button">Request Performance Demo</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content" id="footerContent">
+                <div class="footer-column">
+                    <h3 class="gradient-text">NEXA</h3>
+                    <p>High-performance 3D solutions for modern businesses. Fast, beautiful, and optimized.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Technology</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Optimized 3D</a></li>
+                        <li><a href="#features">Performance</a></li>
+                        <li><a href="#showcase">Interactions</a></li>
+                        <li><a href="#">API</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Performance Guide</a></li>
+                        <li><a href="#">Case Studies</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">hello@nexatech.com</a></li>
+                        <li><a href="#">+1 (555) 123-4567</a></li>
+                        <li><a href="#">Support Portal</a></li>
+                        <li><a href="#">Schedule Demo</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2024 NEXA Technologies. Optimized for performance.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Performance Optimized JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide loading overlay after page loads
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loadingOverlay').style.display = 'none';
+                    // Add background gradients after load
+                    document.body.classList.add('bg-loaded');
+                }, 500);
+            }, 800);
+            
+            // Mobile Menu Toggle
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+            
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                menuToggle.innerHTML = navLinks.classList.contains('active') 
+                    ? '<i class="fas fa-times"></i>' 
+                    : '<i class="fas fa-bars"></i>';
+            });
+            
+            // Close mobile menu when clicking a link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+            
+            // Header scroll effect
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+            
+            // Simple sphere interaction
+            const mainSphere = document.getElementById('mainSphere');
+            let sphereRotation = 0;
+            
+            function rotateSphere() {
+                sphereRotation += 0.3;
+                mainSphere.style.transform = `translateY(${Math.sin(Date.now() / 1000) * 10}px) rotate(${sphereRotation}deg)`;
+                requestAnimationFrame(rotateSphere);
+            }
+            
+            // Start sphere animation after page load
+            setTimeout(rotateSphere, 1000);
+            
+            // Intersection Observer for lazy loading animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Add animation classes to elements when they come into view
+                        entry.target.classList.add('animate');
+                        
+                        // For 3D elements, add loaded class
+                        if (entry.target.classList.contains('lazy-3d')) {
+                            setTimeout(() => {
+                                entry.target.classList.add('loaded');
+                            }, 300);
+                        }
+                        
+                        // Start counter animations for stats
+                        if (entry.target.id === 'statsGrid') {
+                            setTimeout(animateCounters, 300);
+                        }
+                        
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe elements for animation
+            const elementsToAnimate = [
+                'featuresTitle', 'featuresGrid', 'feature1', 'feature2', 'feature3',
+                'showcaseTitle', 'showcaseContent', 'statsTitle', 'statsGrid',
+                'cta', 'footerContent'
+            ];
+            
+            elementsToAnimate.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) observer.observe(element);
+            });
+            
+            // Animated counters
+            function animateCounters() {
+                const counters = document.querySelectorAll('.stat-number');
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute('data-count');
+                    const duration = 1500; // ms
+                    const step = target / (duration / 16); // 60fps
+                    let current = 0;
+                    
+                    const updateCounter = () => {
+                        current += step;
+                        if (current < target) {
+                            counter.textContent = Math.floor(current);
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            counter.textContent = target;
+                        }
+                    };
+                    
+                    updateCounter();
+                });
+            }
+            
+            // Simple hologram interaction
+            const hologram = document.getElementById('hologram');
+            if (hologram) {
+                let holoX = 0;
+                let holoY = 0;
+                let targetX = 0;
+                let targetY = 0;
+                
+                document.addEventListener('mousemove', (e) => {
+                    const centerX = window.innerWidth / 2;
+                    const centerY = window.innerHeight / 2;
+                    
+                    targetX = (e.clientX - centerX) / centerX * 15;
+                    targetY = (e.clientY - centerY) / centerY * 15;
+                });
+                
+                function updateHologram() {
+                    // Smooth interpolation
+                    holoX += (targetX - holoX) * 0.05;
+                    holoY += (targetY - holoY) * 0.05;
+                    
+                    hologram.style.transform = `rotateX(${15 + holoY}deg) rotateY(${-15 + holoX}deg)`;
+                    
+                    requestAnimationFrame(updateHologram);
+                }
+                
+                // Start hologram animation after it's loaded
+                setTimeout(updateHologram, 1500);
+            }
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Feature card hover effect
+            const featureCards = document.querySelectorAll('.feature-card');
+            featureCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-10px)';
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Performance monitoring
+            window.addEventListener('load', () => {
+                // Log performance metrics (optional)
+                if (window.performance) {
+                    const perfData = window.performance.timing;
+                    const loadTime = perfData.loadEventEnd - perfData.navigationStart;
+                    console.log(`Page loaded in ${loadTime}ms`);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
